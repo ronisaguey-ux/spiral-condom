@@ -323,6 +323,16 @@ dist/                           build output (npm run build / build:v2)
 `npm run typecheck` runs `tsc --noEmit`. The build is `tsc -p tsconfig.json` (CommonJS,
 ES2022, `strict`).
 
+## Our stack
+
+Built inside our own agent stack and recommended alongside it:
+
+- [token-condom](https://github.com/ronisaguey-ux/token-condom) — trims tool output (JSON, logs, tables) before it reaches the model.
+- [commit-condom](https://github.com/ronisaguey-ux/commit-condom) — the pre-push gate these commits go through: file and line caps, conventional subjects, secret scan.
+
+This project still runs standalone, but outside that stack you re-wire delivery, model fallback
+and the commit gate yourself.
+
 ## Licence
 
 MIT — see [LICENSE](LICENSE). Copyright (c) 2026 ronisaguey-ux.
