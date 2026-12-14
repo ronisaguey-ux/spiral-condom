@@ -144,10 +144,14 @@ const STOP = new Set(("the a an and or but if then so to of in on at for with is
 
 function shortLineFlood(text) {
   const lines = text.split("\n").map((l) => l.trim()).filter(Boolean);
-  if (lines.length < 20) return null;
+  if (lines.length < 24) return null;
   const short = lines.filter((l) => l.length < 40);
   if (short.length / lines.length < 0.6) return null;
-  const uniq = new Set(short.map((l) => l.toLowerCase().replace(/[^a-z ]+/g, " ").trim()));
+  // Digits are content, not punctuation. Stripping them collapsed every numbered row of a
+  // ranked table ("py 12", "py 18") into one string, so a legitimate 24-row listing looked
+  // like a duplicated flood and got reverted (2026-12-13/14: 24 reverts, several on lists).
+  // Punctuation-only variation stays collapsed, which is the actual spiral signature.
+  const uniq = new Set(short.map((l) => l.toLowerCase().replace(/[^a-z0-9 ]+/g, " ").trim()));
   if (uniq.size / short.length > 0.45) return null;
   return { kind: "short-line flood", detail: `${short.length}/${lines.length} short, ${uniq.size} unique`, len: 0 };
 }

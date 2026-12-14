@@ -30,6 +30,13 @@ check("a single word repeated 30x is never a repeated line", detect("python\n".r
 const loop = detect("the retries all fail the same way so stop retrying it\n".repeat(4))
 check("a repeated sentence is still a spiral", loop?.kind, "repeated line")
 
+// Numbered rows are content. Stripping digits collapsed a ranked table into one repeated
+// string, so short-line flood reverted it (2026-12-13/14 log pass: 24 reverts).
+const rows = Array.from({ length: 24 }, (_, i) => `lane${i} ${i * 13}`)
+check("a numbered 24-row table is not a flood", detect(rows.join("\n")), null)
+const realFlood = Array.from({ length: 26 }, (_, i) => (i % 2 ? "Emit." : "Now."))
+check("a genuine short-line flood still fires", detect(realFlood.join("\n"))?.kind, "short-line flood")
+
 // Ordinary varied prose stays untouched.
 const prose = [
   "Opened the config and changed the retry count to three.",
