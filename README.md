@@ -1,4 +1,4 @@
-# anti-spiral
+# spiral condom
 
 > Companion pieces: **token-condom** (compresses shell output before it enters context) and
 > the **batching rules** in `shared/BATCH-RULES.md` (5 independent calls per message, no
